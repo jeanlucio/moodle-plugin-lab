@@ -44,6 +44,7 @@ código que você desenvolve vai para **repositórios seus** (seção 6).
 > **Atenção:** o GitHub **apaga** um Codespace depois de 30 dias parado, com tudo o que você não
 > enviou. Para evitar isso, abra github.com/codespaces, clique no menu **⋯** do seu e **desmarque**
 > *Auto-delete codespace*. A proteção de verdade é fazer `git push` sempre que terminar.
+> Quando não precisar mais do Codespace, apague-o, porque ele ocupa a sua cota de armazenamento.
 
 **Login do site:** usuário `admin`, senha `Sandbox123!`
 
