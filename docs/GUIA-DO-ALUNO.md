@@ -30,6 +30,8 @@ código que você desenvolve vai para **repositórios seus** (seção 6).
 1. Acesse o repositório do laboratório e clique em **Code → aba Cloud** e, na parte
    **Codespaces**, no botão de criar (**+**, *Create a codespace on main*).
 2. Espere o VS Code abrir no navegador (a primeira vez leva ~1 min; depois, segundos).
+   Se aparecer a janela *"Você confia nos autores dos arquivos nesta pasta?"*, clique em
+   **Confiar na pasta e continuar**. Sem isso, o terminal não funciona.
 3. Na **primeira vez** que você rodar `plugin-new`, ele pergunta o **seu nome completo** (Enter
    aceita o nome sugerido) — ele vai nos cabeçalhos de licença (`@copyright`) dos arquivos. Para
    mudar depois: `set-author "Seu Nome"`.
@@ -44,6 +46,9 @@ código que você desenvolve vai para **repositórios seus** (seção 6).
 > *Auto-delete codespace*. A proteção de verdade é fazer `git push` sempre que terminar.
 
 **Login do site:** usuário `admin`, senha `Sandbox123!`
+
+> No primeiro login, o Moodle pode abrir uma **página de registro do site**. Não preencha nada:
+> volte para a página inicial.
 
 ---
 
