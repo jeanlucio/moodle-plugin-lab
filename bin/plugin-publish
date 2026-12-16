@@ -55,7 +55,14 @@ REPO="${REPO:-moodle-${COMPONENT:-$(basename "$PLUGIN_DIR")}}"
 unset GITHUB_TOKEN GH_TOKEN
 if ! gh auth status >/dev/null 2>&1; then
     echo "Autentique sua conta GitHub (só desta vez neste Codespace):"
-    gh auth login
+    gh auth login -s workflow
+fi
+# O plugin leva .github/workflows/ci.yml, e o GitHub recusa o push sem a permissão "workflow".
+# O 'gh auth login' só a pede por conta própria quando o aluno aceita autenticar o Git.
+SCOPES="$(gh auth status 2>&1 | grep 'Token scopes' || true)"
+if [ -n "$SCOPES" ] && [[ "$SCOPES" != *workflow* ]]; then
+    echo "Falta uma permissão para enviar o arquivo de testes automáticos. Autorize de novo:"
+    gh auth refresh -h github.com -s workflow
 fi
 gh auth setup-git >/dev/null 2>&1 || true
 
