@@ -48,6 +48,16 @@ if [ -f "$MOODLE_DIR/config.php" ]; then
         [ -d "$WORKSPACE/moodledata/lang/pt_br" ] || \
             php "$WORKSPACE/.devcontainer/moodle-langpack.php" pt_br || true
         php "$CLI/cfg.php" --name=lang --set=pt_br >/dev/null 2>&1 || true
+
+        # O idioma do site não alcança o admin: a conta nasce com lang='en', e a preferência
+        # do usuário vence depois do login. Troca uma vez só por banco (marca em mdl_config),
+        # para não desfazer a escolha de quem voltar para o inglês.
+        if [ -d "$WORKSPACE/moodledata/lang/pt_br" ]; then
+            db "UPDATE mdl_user SET lang = 'pt_br'
+                 WHERE username = 'admin' AND lang = 'en'
+                   AND NOT EXISTS (SELECT 1 FROM mdl_config WHERE name = 'lab_admin_lang');
+                INSERT IGNORE INTO mdl_config (name, value) VALUES ('lab_admin_lang', 'pt_br');" || true
+        fi
     fi
 
     # Ambiente PHPUnit: reinstala se as tabelas phpu_ sumiram (mesmo motivo).

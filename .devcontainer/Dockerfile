@@ -5,13 +5,15 @@ FROM mcr.microsoft.com/devcontainers/php:4-8.3-bookworm
 # ---------------------------------------------------------------------------
 # Banco de dados e bibliotecas de sistema exigidas pelas extensões do PHP.
 # DEBIAN_FRONTEND=noninteractive evita que a instalação trave pedindo confirmação.
+# python3 completo: a base só traz o python3-minimal, sem o módulo json que as
+# verificações estáticas do pre-commit usam.
 # ---------------------------------------------------------------------------
 # A imagem base traz uma fonte apt do yarn com chave GPG rotacionada; removida porque
 # o build usa npm, não yarn.
 RUN rm -f /etc/apt/sources.list.d/yarn.list \
     && apt-get update && export DEBIAN_FRONTEND=noninteractive \
     && apt-get install -y --no-install-recommends \
-        mariadb-server \
+        mariadb-server python3 \
         libzip-dev libpng-dev libjpeg62-turbo-dev libfreetype6-dev \
         libicu-dev libxml2-dev \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
