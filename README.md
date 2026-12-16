@@ -8,7 +8,7 @@ instalado e rodando — sem instalar nada localmente.
 
 **[→ docs/GUIA-DO-ALUNO.md](docs/GUIA-DO-ALUNO.md)** — comece aqui.
 
-Resumo: `Code → Codespaces → Create` · site na porta 8000 · login `admin` / `Sandbox123!` ·
+Resumo: `Code → Cloud → Codespaces → +` · site na porta 8000 · login `admin` / `Sandbox123!` ·
 `plugin-new local meuplugino` · preencher o `SCOPE.md` (primeiro trabalho).
 
 ## O que vem pronto

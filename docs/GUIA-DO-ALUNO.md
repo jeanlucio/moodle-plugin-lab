@@ -27,17 +27,21 @@ código que você desenvolve vai para **repositórios seus** (seção 6).
 
 ## 1. Abrir o ambiente
 
-1. Acesse o repositório do laboratório e clique em **Code → Codespaces →
-   Create codespace on main**.
+1. Acesse o repositório do laboratório e clique em **Code → aba Cloud** e, na parte
+   **Codespaces**, no botão de criar (**+**, *Create a codespace on main*).
 2. Espere o VS Code abrir no navegador (a primeira vez leva ~1 min; depois, segundos).
 3. Na **primeira vez** que você rodar `plugin-new`, ele pergunta o **seu nome completo** (Enter
    aceita o nome sugerido) — ele vai nos cabeçalhos de licença (`@copyright`) dos arquivos. Para
    mudar depois: `set-author "Seu Nome"`.
-4. A aba do **Moodle** abre sozinha na porta 8000. Se não abrir, clique na aba **Ports**
+4. A aba do **Moodle** abre sozinha na porta 8000. Se não abrir, clique na aba **Portas**
    e no ícone de globo da porta 8000.
 
 > O Codespace **para sozinho** após 30 min sem uso (não gasta cota parado). Para retomar:
 > github.com/codespaces → clique no seu. Não crie um novo toda vez.
+
+> **Atenção:** o GitHub **apaga** um Codespace depois de 30 dias parado, com tudo o que você não
+> enviou. Para evitar isso, abra github.com/codespaces, clique no menu **⋯** do seu e **desmarque**
+> *Auto-delete codespace*. A proteção de verdade é fazer `git push` sempre que terminar.
 
 **Login do site:** usuário `admin`, senha `Sandbox123!`
 
