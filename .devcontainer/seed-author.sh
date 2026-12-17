@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # postCreateCommand — roda quando o Codespace do aluno nasce. Adivinha o nome dele
 # (para os cabeçalhos @copyright) sem exigir interação. A confirmação interativa
-# acontece depois, no primeiro terminal aberto (.devcontainer/first-run.sh).
+# acontece depois, no primeiro plugin-new (.devcontainer/first-run.sh).
 set -euo pipefail
 
 CFG_DIR="$HOME/.config/moodle-plugin-lab"

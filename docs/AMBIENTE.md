@@ -53,7 +53,7 @@ Tudo roda **nativo no próprio Codespace** — PHP, MariaDB e o servidor web. N�
 | `onCreateCommand` | `.devcontainer/setup.sh` | uma vez, no prebuild — clona Moodle, instala site, clona ferramentas |
 | `postCreateCommand` | `.devcontainer/seed-author.sh` | quando o Codespace nasce — adivinha seu nome |
 | `postStartCommand` | `.devcontainer/start.sh` | todo boot — sobe MariaDB e o servidor |
-| primeiro terminal | `.devcontainer/first-run.sh` | uma vez — confirma seu nome |
+| primeiro `plugin-new` | `.devcontainer/first-run.sh` | uma vez em cada Codespace — confirma seu nome |
 
 **Rebuild do container** re-executa o `setup.sh`: o site volta ao estado limpo. Seus
 plugins só sobrevivem se você tiver feito `git push` para o repositório de cada um.
